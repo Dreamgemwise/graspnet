@@ -18,7 +18,7 @@ This repository demonstrates **6-DoF grasping on the Franka FR3** using [GraspNe
 * **CUDA**: 12.4
 * **Python**: 3.12
 * **Torch**: 2.6.0
-* **Camera**: Intel RealSense D435i
+* **Camera**: Intel RealSense D435i / ZED Mini
 * **Franky**: [franky](https://github.com/TimSchneider42/franky) (libfranka 0.15.0)
 
 ---
@@ -38,6 +38,9 @@ pip install setuptools==78.0.1
 # libfranka 0.15
 pip install franky-control
 pip install pyrealsense2
+
+# Optional: for ZED Mini RGB-D / stereo support
+# Install the ZED SDK first, then install its Python API in the same env.
 
 # install graspnet dependencies
 cd pointnet2
@@ -104,6 +107,12 @@ python scripts/fs_demo.py
 python scripts/graspnet_rs_demo.py
 ```
 
+ZED Mini:
+
+```bash
+python scripts/graspnet_rs_demo.py --camera_type zed --zed_resolution HD720
+```
+
 <p align="left">
   <a href="">
     <img src="./assets/graspnet_rs_demo.gif" alt="Demo" width="100%">
@@ -114,6 +123,12 @@ python scripts/graspnet_rs_demo.py
 
 ```bash
 python scripts/fs_rs_demo.py
+```
+
+ZED Mini:
+
+```bash
+python scripts/fs_rs_demo.py --camera_type zed --zed_resolution HD720
 ```
 
 <p align="left">
@@ -130,6 +145,12 @@ python scripts/fs_rs_demo.py
 python scripts/graspnet_fs_rs_demo.py
 ```
 
+ZED Mini:
+
+```bash
+python scripts/graspnet_fs_rs_demo.py --camera_type zed --zed_resolution HD720
+```
+
 <p align="left">
   <a href="">
     <img src="./assets/graspnet_fs_rs_demo.gif" alt="Demo" width="100%">
@@ -142,10 +163,32 @@ python scripts/graspnet_fs_rs_demo.py
 python scripts/franky_graspnet_rs_demo.py
 ```
 
+ZED Mini:
+
+```bash
+python scripts/franky_graspnet_rs_demo.py --camera_type zed --zed_resolution HD720
+```
+
 <p align="left">
   <a href="">
     <img src="./assets/franky_graspnet_rs_demo_4x.gif" alt="Demo" width="100%">
   </a>
+</p>
+
+### Latest RealSense Validation Result
+
+The current RealSense grasping pipeline has been validated on a real basket scene with dense object clutter. The preview window correctly marks the selected grasp target in image space, and the aligned point cloud remains stable enough for grasp candidate filtering and pre-grasp verification.
+
+**Pre-grasp preview**
+
+<p align="left">
+  <img src="./assets/realsense_pregrasp_preview.png" alt="RealSense pregrasp preview" width="100%">
+</p>
+
+**Aligned point cloud + grasp candidates**
+
+<p align="left">
+  <img src="./assets/realsense_pointcloud_result.png" alt="RealSense point cloud result" width="100%">
 </p>
 
 
@@ -153,6 +196,12 @@ python scripts/franky_graspnet_rs_demo.py
 
 ```bash
 python scripts/franky_graspnet_fs_demo.py
+```
+
+ZED Mini:
+
+```bash
+python scripts/franky_graspnet_fs_demo.py --camera_type zed --zed_resolution HD720
 ```
 
 <p align="left">
